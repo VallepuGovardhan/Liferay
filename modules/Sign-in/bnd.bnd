@@ -1,0 +1,7 @@
+Bundle-Name: Sign-in
+Bundle-SymbolicName: Sign.in
+Bundle-Version: 1.0.0
+Export-Package: Sign.in.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"

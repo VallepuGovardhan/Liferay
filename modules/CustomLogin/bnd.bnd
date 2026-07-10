@@ -1,0 +1,6 @@
+Bundle-Name: CustomLogin
+Bundle-SymbolicName: customlogin
+Bundle-Version: 1.0.0
+Fragment-Host: com.liferay.login.web;bundle-version="[6.0.0,7.0.0)"
+Web-ContextPath: /login-web
+Import-Package: !com.liferay.login.web.internal.*,*

@@ -1,0 +1,12 @@
+dependencies {
+	api project(":modules:InsureX:InsureX-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.dxp.api"
+}
+
+buildService {
+	apiDir = "../InsureX-api/src/main/java"
+	testDir = "../InsureX-test/src/testIntegration/java"
+}
+
+group = "InsureX"

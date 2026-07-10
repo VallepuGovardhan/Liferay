@@ -1,0 +1,10 @@
+Bundle-Name: InsureX-api
+Bundle-SymbolicName: InsureX.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	InsureX.exception,\
+	InsureX.model,\
+	InsureX.service,\
+	InsureX.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../InsureX-service/service.xml

@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.insurex.service">
+    <namespace>INSUREX</namespace>
+
+    <entity name="CustomerProfile" local-service="true" remote-service="true" uuid="true">
+        <column name="profileId" type="long" primary="true" />
+        
+        <column name="companyId" type="long" />
+        <column name="userId" type="long" />
+         <column name="dateOfBirth" type="Date" />
+        <column name="phoneNumber" type="String" />
+        <column name="kycStatus" type="String" /> 
+        <column name="riskCategory" type="String" /> 
+        <finder name="UserId" return-type="CustomerProfile">
+            <finder-column name="userId" />
+        </finder>
+        
+        <finder name="KycStatus" return-type="Collection">
+            <finder-column name="kycStatus" />
+        </finder>
+    </entity>
+
+    <entity name="PolicyMaster" local-service="true" remote-service="true" uuid="true">
+        <column name="policyMasterId" type="long" primary="true" />
+        
+        <column name="policyName" type="String" />
+        <column name="policyType" type="String" /> 
+        <column name="basePremium" type="double" />
+        <column name="coverageAmount" type="double" />
+        <column name="isActive" type="boolean" />
+
+        <finder name="PolicyType" return-type="Collection">
+            <finder-column name="policyType" />
+        </finder>
+        <finder name="ActiveStatus" return-type="Collection">
+            <finder-column name="isActive" />
+        </finder>
+    </entity>
+
+    <entity name="UserPolicy" local-service="true" remote-service="true" uuid="true">
+        <column name="userPolicyId" type="long" primary="true" />
+        
+        <column name="userId" type="long" />     
+         <column name="policyMasterId" type="long" />  
+         <column name="policyNumber" type="String" />   
+         <column name="startDate" type="Date" />
+        <column name="endDate" type="Date" />
+        <column name="customPremium" type="double" />  
+        <column name="status" type="String" />         
+        <finder name="UserId" return-type="Collection">
+            <finder-column name="userId" />
+        </finder>
+        <finder name="PolicyNumber" return-type="UserPolicy">
+            <finder-column name="policyNumber" />
+        </finder>
+        <finder name="Status" return-type="Collection">
+            <finder-column name="status" />
+        </finder>
+    </entity>
+
+    <entity name="PaymentHistory" local-service="true" remote-service="true" uuid="true">
+        <column name="paymentId" type="long" primary="true" />
+        
+        <column name="userId" type="long" />
+        <column name="userPolicyId" type="long" /> 
+        <column name="transactionId" type="String" />
+        <column name="amountPaid" type="double" />
+        <column name="paymentDate" type="Date" />
+        <column name="paymentMethod" type="String" />
+         <column name="paymentStatus" type="String" /> 
+         <finder name="UserPolicyId" return-type="Collection">
+            <finder-column name="userPolicyId" />
+        </finder>
+        <finder name="TransactionId" return-type="PaymentHistory">
+            <finder-column name="transactionId" />
+        </finder>
+    </entity>
+
+    <entity name="Claim" local-service="true" remote-service="true" uuid="true">
+        <column name="claimId" type="long" primary="true" />
+        
+        <column name="userId" type="long" />      
+         <column name="userPolicyId" type="long" /> 
+         <column name="claimNumber" type="String" />
+        <column name="claimAmount" type="double" />
+        <column name="submissionDate" type="Date" />
+        <column name="status" type="String" />     
+         <column name="remarks" type="String" />
+
+        <finder name="UserId" return-type="Collection">
+            <finder-column name="userId" />
+        </finder>
+        <finder name="Status" return-type="Collection">
+            <finder-column name="status" />
+        </finder>
+        <finder name="UserPolicyId" return-type="Collection">
+            <finder-column name="userPolicyId" />
+        </finder>
+    </entity>
+</service-builder>
+
+
+
+
+

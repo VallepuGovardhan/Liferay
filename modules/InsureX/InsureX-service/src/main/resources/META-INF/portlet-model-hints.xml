@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.insurex.service.model.Claim">
+		<field name="uuid" type="String" />
+		<field name="claimId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userPolicyId" type="long" />
+		<field name="claimNumber" type="String" />
+		<field name="claimAmount" type="double" />
+		<field name="submissionDate" type="Date" />
+		<field name="status" type="String" />
+		<field name="remarks" type="String" />
+	</model>
+	<model name="com.insurex.service.model.CustomerProfile">
+		<field name="uuid" type="String" />
+		<field name="profileId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="dateOfBirth" type="Date" />
+		<field name="phoneNumber" type="String" />
+		<field name="kycStatus" type="String" />
+		<field name="riskCategory" type="String" />
+	</model>
+	<model name="com.insurex.service.model.PaymentHistory">
+		<field name="uuid" type="String" />
+		<field name="paymentId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userPolicyId" type="long" />
+		<field name="transactionId" type="String" />
+		<field name="amountPaid" type="double" />
+		<field name="paymentDate" type="Date" />
+		<field name="paymentMethod" type="String" />
+		<field name="paymentStatus" type="String" />
+	</model>
+	<model name="com.insurex.service.model.PolicyMaster">
+		<field name="uuid" type="String" />
+		<field name="policyMasterId" type="long" />
+		<field name="policyName" type="String" />
+		<field name="policyType" type="String" />
+		<field name="basePremium" type="double" />
+		<field name="coverageAmount" type="double" />
+		<field name="isActive" type="boolean" />
+	</model>
+	<model name="com.insurex.service.model.UserPolicy">
+		<field name="uuid" type="String" />
+		<field name="userPolicyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="policyMasterId" type="long" />
+		<field name="policyNumber" type="String" />
+		<field name="startDate" type="Date" />
+		<field name="endDate" type="Date" />
+		<field name="customPremium" type="double" />
+		<field name="status" type="String" />
+	</model>
+</model-hints>

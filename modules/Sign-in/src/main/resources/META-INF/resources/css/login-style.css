@@ -1,0 +1,112 @@
+/* Main section wrapper that sits structurally between header and footer */
+.login-page-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 80vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 2.5rem 0;
+}
+
+/* Backdrop confined strictly to the middle section - Won't leak to header/footer */
+.login-blur-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://picsum.photos/1920/1080') no-repeat center center;
+    background-size: cover;
+    filter: blur(10px);
+    -webkit-filter: blur(10px);
+    transform: scale(1.05); /* Prevents white borders around the blur area */
+    z-index: 1;
+}
+
+/* Extra light, tinted color overlay strictly on top of the blur background */
+.login-blur-backdrop::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(245, 247, 250, 0.65); /* Very light pastel tint */
+}
+
+/* Content alignment layout box */
+.login-container {
+    position: relative;
+    z-index: 2; /* Keeps the login card sitting cleanly above the blur layout */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 15px;
+}
+
+/* Clean Modern Card Styling */
+.login-card {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+/* Make registration card slightly wider for grid layout fields */
+.registration-card {
+    max-width: 550px; 
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #2b2b2b;
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+
+.button-group {
+    margin-top: 1.8rem;
+}
+
+.btn-block {
+    width: 100%;
+    padding: 0.6rem 0 !important;
+    font-size: 1rem !important;
+}
+
+/* Footer / Helper navigation links */
+.form-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    gap: 5px;
+}
+
+.text-muted {
+    color: #6c757d;
+}
+
+.link-btn {
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    color: #0062cc !important;
+    text-decoration: none;
+}
+
+.link-btn:hover {
+    text-decoration: underline !important;
+}
+
+.separator {
+    margin: 0 10px;
+    color: #d1d5db;
+}
